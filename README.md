@@ -14,8 +14,8 @@ Aplikasi Streamlit ini mengimplementasikan sistem cerdas untuk membantu manajer 
 
 1.  **Clone repositori:**
     ```bash
-    git clone https://www.andarepository.com/
-    cd talent-match-intelligence
+    git clone https://github.com/Nanangsr/Case-Study.git
+    cd Case-Study
     ```
 2.  **Buat & Aktifkan Virtual Environment:**
     ```bash
@@ -31,7 +31,7 @@ Aplikasi Streamlit ini mengimplementasikan sistem cerdas untuk membantu manajer 
     ```
 4.  **Siapkan Environment Variables:**
     * Salin file `.env.example` menjadi `.env`.
-    * Isi file `.env` dengan kredensial Supabase (SUPABASE_URL, SUPABASE_KEY) dan Groq API Key (GROQ_API_KEY).
+    * Isi file `.env` dengan kredensial Supabase (SUPABASE_URL, SUPABASE_KEY) dan Groq API Key (GROQ_API_KEY). Model LLM diatur lewat `GROQ_MODEL` (bawaan `openai/gpt-oss-120b`); ganti jika Groq mematikan model tersebut.
 
 ## Usage Guide
 
@@ -55,7 +55,6 @@ Case-Study/
 │
 ├── 📄 README.md
 ├── 📄 requirements.txt
-├── 📄 .env
 ├── 📄 .env.example
 ├── 📄 .gitignore
 │
@@ -67,18 +66,19 @@ Case-Study/
 │   ├── 📄 __init__.py
 │   ├── 📄 database.py        <-- Logika akses data via REST API Supabase
 │   ├── 📄 ai_generator.py    <-- Logika API Groq untuk generate profil
-│   ├── 📄 visualizations.py  <-- Fungsi visualisasi Plotly
-│   └── 📄 components.py      <-- Komponen UI modular
+│   └── 📄 visualizations.py  <-- Fungsi visualisasi Plotly
 │
 ├── 📂 notebooks/             <-- Folder Analisis Case 1
 │   └── 📄 analysis.ipynb
 │
-├── 📂 venv/                  <-- Folder Virtual Environment
-│
 ├── 📄 config.py              <-- Konfigurasi sentral
 ├── 📄 app.py                 <-- Aplikasi Utama Streamlit Case 3
 │
-├── 📄 dim_talent_mapping_rows.csv   <-- File Mapping 
-├── 📄 Supabase Snippet Consolidated employee score set.csv <-- File Hasil Ekspor 
-└── 📄 app.log                <-- File logging
+└── 📄 app.log                <-- File logging (dibuat otomatis saat aplikasi jalan, tidak di-commit)
 ```
+
+## Keterbatasan
+
+* Data karyawan, asesmen, dan benchmark disediakan oleh penyelenggara studi kasus dan tidak disertakan di repositori ini. Aplikasi membutuhkan database Supabase sendiri dengan struktur di folder `sql/`.
+* Kualitas skor kecocokan bergantung pada kelengkapan data benchmark. Pada salah satu uji coba, kelengkapan data benchmark hanya 34,3%, sehingga aplikasi menampilkan peringatan kualitas data. Skor sebaiknya dibaca bersama indikator tersebut.
+* Profil jabatan dan jawaban chatbot dibuat oleh LLM dan perlu ditinjau manusia sebelum dipakai.

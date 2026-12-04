@@ -13,7 +13,8 @@ class Config:
     
     # AI
     GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-    GROQ_MODEL = "qwen/qwen3-32b"
+    # Groq rutin mematikan model lama; cek model aktif di https://console.groq.com/docs/models
+    GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     
     # Aplikasi
     APP_TITLE = "Talent Match Intelligence"
